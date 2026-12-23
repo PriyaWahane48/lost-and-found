@@ -1,0 +1,6 @@
+{
+  "name": "Campus Lost & Found",
+  "description": "Mobile-first campus lost and found portal connected to a Google Apps Script backend for reporting, matching, and moderating items.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

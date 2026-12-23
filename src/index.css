@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #F3F6FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1E293B;
+  --color-ink-secondary: #4D5E72;
+  --color-ink-muted: #64748B;
+
+  --color-steel: #4E6E8E;
+  --color-steel-dark: #3D5975;
+  --color-steel-soft: #EBF1F6;
+  --color-steel-ink: #2A4057;
+
+  --color-coral: #C25741;
+  --color-coral-accent: #D9725B;
+  --color-coral-dark: #A64633;
+  --color-coral-soft: #FDF0EC;
+  --color-coral-ink: #7F3222;
+
+  --color-success: #2A7856;
+  --color-success-soft: #EAF6F0;
+  --color-danger: #BA3A3A;
+  --color-danger-soft: #FCEEEE;
+
+  --shadow-card: 0 12px 32px -14px rgba(34, 54, 77, 0.12), 0 2px 6px -2px rgba(34, 54, 77, 0.05);
+  --shadow-card-hover: 0 18px 40px -16px rgba(34, 54, 77, 0.18), 0 4px 10px -2px rgba(34, 54, 77, 0.06);
+  --shadow-sheet: 0 24px 64px -16px rgba(23, 37, 54, 0.24);
+  --shadow-header: 0 18px 42px -20px rgba(42, 64, 87, 0.42);
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--color-canvas);
+  min-height: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Smooth focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-steel);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Hide scrollbars cleanly on horizontal chip / strip rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft glass surfaces */
+.glass-bar {
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-modal {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Skeleton shimmer */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-pulse {
+  background: linear-gradient(90deg, #E7ECF2 25%, #F2F5F9 50%, #E7ECF2 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+/* Modal / toast entrance animations (compositor-only) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up {
+  animation: slideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Safe area padding for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton-pulse {
+    animation: none;
+    background: #E7ECF2;
+  }
+}
